@@ -1,0 +1,29 @@
+<section class="relative h-screen w-full overflow-hidden">
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+    <source src="forest-cinematic.mp4" type="video/mp4">
+  </video>
+
+  <!-- Overlay Fog -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent"></div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-center text-white">
+    <h1 id="headline" class="text-6xl font-bold tracking-wide">Nature isn't Decoration.<br>It's a Lifestyle.</h1>
+    <p class="mt-6 text-xl">Premium plants, immersive experiences, sustainable living.</p>
+    <div class="mt-8 flex gap-6">
+      <button class="btn-glass">Explore Collection</button>
+      <button class="btn-glass">Visit Our Garden</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // GSAP headline animation
+  gsap.from("#headline", {
+    opacity: 0,
+    y: 50,
+    duration: 2,
+    ease: "power4.out"
+  });
+</script>

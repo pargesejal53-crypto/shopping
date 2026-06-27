@@ -1,0 +1,99 @@
+"use client"
+import { useEffect } from "react"
+import { motion } from "framer-motion"
+import gsap from "gsap"
+
+// Example plant data
+const plants = [
+  { name: "Snake Plant", img: "/plants/snake.jpg", origin: "West Africa" },
+  { name: "Monstera Deliciosa", img: "/plants/monstera.jpg", origin: "Central America" },
+  { name: "Orchid", img: "/plants/orchid.jpg", origin: "Asia" },
+]
+
+export default function Page() {
+  useEffect(() => {
+    // Hero headline animation
+    gsap.from("#headline", { opacity: 0, y: 50, duration: 2, ease: "power4.out" })
+    // Counters animation
+    gsap.from(".counter", { innerText: 0, duration: 3, snap: { innerText: 1 } })
+  }, [])
+
+  return (
+    <main className="bg-white text-gray-900 font-poppins">
+      {/* Hero Section */}
+      <section className="relative h-screen w-full overflow-hidden">
+        <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover">
+          <source src="/forest-cinematic.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-transparent"></div>
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white">
+          <h1 id="headline" className="text-6xl font-bold tracking-wide">
+            Nature isn&apos;t Decoration.<br/>It&apos;s a Lifestyle.
+          </h1>
+          <p className="mt-6 text-xl">Premium plants, immersive experiences, sustainable living.</p>
+          <div className="mt-8 flex gap-6">
+            <motion.button whileHover={{ scale: 1.1 }} className="px-6 py-3 rounded-full bg-green-600 text-white">
+              Explore Collection
+            </motion.button>
+            <motion.button whileHover={{ scale: 1.1 }} className="px-6 py-3 rounded-full bg-white text-green-600">
+              Visit Our Garden
+            </motion.button>
+          </div>
+        </div>
+      </section>
+
+      {/* Storytelling Scroll */}
+      <section className="py-20 bg-gray-50 text-center">
+        <h2 className="text-4xl font-bold mb-12">The Journey of Nature</h2>
+        <div className="space-y-12">
+          {["Seed", "Sprout", "Young Plant", "Beautiful Tree", "Healthy Home", "Happy Family", "Greener Planet"].map((stage, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1 }}
+              className="text-2xl font-semibold"
+            >
+              {stage}
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Interactive Plant Cards */}
+      <section className="py-20 bg-gray-100">
+        <h2 className="text-center text-4xl font-bold mb-12">Interactive Plant Experience</h2>
+        <div className="grid md:grid-cols-3 gap-10 px-10">
+          {plants.map((plant, i) => (
+            <motion.div
+              key={i}
+              whileHover={{ scale: 1.05, rotate: 1 }}
+              className="rounded-2xl shadow-xl bg-white p-6 text-center"
+            >
+              <img src={plant.img} alt={plant.name} className="rounded-xl mb-4" />
+              <h3 className="text-2xl font-semibold">{plant.name}</h3>
+              <p className="text-gray-500">Origin: {plant.origin}</p>
+              <button className="mt-4 px-4 py-2 rounded-full bg-green-600 text-white">View Details</button>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Environmental Dashboard */}
+      <section className="py-20 bg-white text-center">
+        <h2 className="text-4xl font-bold mb-12">Environmental Impact</h2>
+        <div className="grid md:grid-cols-4 gap-10 px-10">
+          <div><h3 className="counter text-5xl font-bold text-green-600">10000+</h3><p>Happy Customers</p></div>
+          <div><h3 className="counter text-5xl font-bold text-green-600">5000+</h3><p>Plants Sold</p></div>
+          <div><h3 className="counter text-5xl font-bold text-green-600">250+</h3><p>Plant Varieties</p></div>
+          <div><h3 className="counter text-5xl font-bold text-green-600">15</h3><p>Years Experience</p></div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black text-white text-center p-6">
+        <p>© 2026 VERDANT – The Art of Nature | Crafted with love for sustainability</p>
+      </footer>
+    </main>
+  )
+}
